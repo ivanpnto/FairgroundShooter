@@ -1,66 +1,65 @@
-# Créditos
+# Credits
 
-## Modelos de terceros
-| Recurso | Autor | Enlace | Uso |
+## Third-party models
+| Asset | Author | Link | Use |
 |---|---|---|---|
-| Free Pack – Gun (FN Five-seven, HK MP5, M16A1, AK-47, Barrett M82A1) | PolyOne Studio | https://polyonestudio.gumroad.com/l/qbafpm | Las cinco armas (`Assets/PolyOne`, sin modificar; las correcciones van en copias propias como `HK_MP5_Body_Fixed.fbx`) |
+| Free Pack – Gun (FN Five-seven, HK MP5, M16A1, AK-47, Barrett M82A1) | PolyOne Studio | https://polyonestudio.gumroad.com/l/qbafpm | The five weapons (`Assets/PolyOne`, unmodified; fixes go in our own copies such as `HK_MP5_Body_Fixed.fbx`) |
 
-## Tipografía
-| Recurso | Autor | Licencia | Uso |
+## Typeface
+| Asset | Author | License | Use |
 |---|---|---|---|
-| Rye | Sorkin Type Co | SIL Open Font License 1.1 (`Assets/Fonts/OFL.txt`) | Títulos y carteles de la interfaz |
+| Rye | Sorkin Type Co | SIL Open Font License 1.1 (`Assets/Fonts/OFL.txt`) | UI titles and signs |
 
-## Sonidos
-Todos de [Freesound](https://freesound.org). Procesados (recorte, mono, fade y normalizado)
-para el juego; los originales están en `AudioSource/raw/`.
+## Sounds
+All from [Freesound](https://freesound.org). Processed (trimmed, converted to mono, faded and normalized)
+for the game; the originals are in `AudioSource/raw/`.
 
-| Título | Autor | Enlace | Licencia | Uso |
+| Title | Author | Link | License | Use |
 |---|---|---|---|---|
-| Single Pistol Gunshot 3.wav | morganpurkis | https://freesound.org/s/385811/ | CC0 | Disparo FiveSeven |
-| MP5 submachine gun down the street.aif | Franki-01234 | https://freesound.org/s/201671/ | CC0 | Disparo MP5 |
-| AK47 Fire into Street.aif | Franki-01234 | https://freesound.org/s/201670/ | CC0 | Disparo AK47 |
-| M16 Single Shot 5.flac | qubodup | https://freesound.org/s/162403/ | CC0 | Disparo M16A1 |
-| Sniper Rifle | SuperPhat | https://freesound.org/s/514228/ | CC0 | Disparo Barrett |
-| Assault Rifle Reload | Kodack | https://freesound.org/s/256912/ | CC0 | Recarga de rifle |
-| pistol reload sound.mp3 | GFL7 | https://freesound.org/s/276959/ | CC0 | Recarga de pistola |
-| Retro Small Bomb Explosion | modusmogulus | https://freesound.org/s/792520/ | CC0 | Bala explosiva (vista previa HQ) |
-| Metal Ping 4.wav | JarredGibb | https://freesound.org/s/217462/ | CC0 | Acierto en una diana (vista previa HQ) |
+| Single Pistol Gunshot 3.wav | morganpurkis | https://freesound.org/s/385811/ | CC0 | FiveSeven shot |
+| MP5 submachine gun down the street.aif | Franki-01234 | https://freesound.org/s/201671/ | CC0 | MP5 shot |
+| AK47 Fire into Street.aif | Franki-01234 | https://freesound.org/s/201670/ | CC0 | AK47 shot |
+| M16 Single Shot 5.flac | qubodup | https://freesound.org/s/162403/ | CC0 | M16A1 shot |
+| Sniper Rifle | SuperPhat | https://freesound.org/s/514228/ | CC0 | Barrett shot |
+| Assault Rifle Reload | Kodack | https://freesound.org/s/256912/ | CC0 | Rifle reload |
+| pistol reload sound.mp3 | GFL7 | https://freesound.org/s/276959/ | CC0 | Pistol reload |
+| Retro Small Bomb Explosion | modusmogulus | https://freesound.org/s/792520/ | CC0 | Explosive rounds (HQ preview) |
+| Metal Ping 4.wav | JarredGibb | https://freesound.org/s/217462/ | CC0 | Target hit (HQ preview) |
 
-## Ambiente
-Todos de [Freesound](https://freesound.org), en CC0. Se usa la vista previa HQ (OGG) y no el
-original, que exige iniciar sesión; para ambiente de fondo la calidad sobra. Procesados
-(fragmento, bucle con fundido cruzado, mono y normalizado); los originales están en
-`AudioSource/raw/`.
+## Ambience
+All from [Freesound](https://freesound.org), under CC0. We use the HQ preview (OGG) rather than the
+original, which requires signing in; for background ambience the quality is more than enough. Processed
+(excerpt, crossfaded loop, mono and normalized); the originals are in `AudioSource/raw/`.
 
-| Título | Autor | Enlace | Licencia | Uso |
+| Title | Author | Link | License | Use |
 |---|---|---|---|---|
-| G28-21-Crowd Walla at Outdoor Event.wav | craigsmith | https://freesound.org/s/438381/ | CC0 | Murmullo de fondo |
-| Mechanical Fun Fair Ride.wav | sertuser | https://freesound.org/s/661925/ | CC0 | Tiovivo y noria |
-| S41-28 Carnival Ambiance; mainly voices; barkers calling to crowd.wav | craigsmith | https://freesound.org/s/675012/ | CC0 | Pregones (puesto izquierdo) |
-| S12-01 Crowd reactions; oohs; ahh; cheering; laughing; moderate emotion; exterior.wav | craigsmith | https://freesound.org/s/675056/ | CC0 | Reacciones de la gente (puestos) |
+| G28-21-Crowd Walla at Outdoor Event.wav | craigsmith | https://freesound.org/s/438381/ | CC0 | Background crowd murmur |
+| Mechanical Fun Fair Ride.wav | sertuser | https://freesound.org/s/661925/ | CC0 | Carousel and Ferris wheel |
+| S41-28 Carnival Ambiance; mainly voices; barkers calling to crowd.wav | craigsmith | https://freesound.org/s/675012/ | CC0 | Barkers (left stall) |
+| S12-01 Crowd reactions; oohs; ahh; cheering; laughing; moderate emotion; exterior.wav | craigsmith | https://freesound.org/s/675056/ | CC0 | Crowd reactions (stalls) |
 
-## Música
-Todas de [OpenGameArt](https://opengameart.org). Procesadas (fundidos de 2 ms en la costura y
-normalizado de sonoridad) para el juego; los originales están en `AudioSource/raw/`.
+## Music
+All from [OpenGameArt](https://opengameart.org). Processed (2 ms fades at the loop seam and
+loudness normalization) for the game; the originals are in `AudioSource/raw/`.
 
-| Título | Autor | Enlace | Licencia | Uso |
+| Title | Author | Link | License | Use |
 |---|---|---|---|---|
-| Carnival Rides | Écrivain | https://opengameart.org/content/carnival-rides | CC0 | Menús |
-| Children's March Theme | CleytonKauffman | https://opengameart.org/content/childrens-march-theme | CC0 | Nivel 1 (Bosque) |
-| Underwater Theme II | CleytonKauffman | https://opengameart.org/content/underwater-theme-ii | CC0 | Nivel 2 (Fondo marino) |
-| Determined to Fly | OwlishMedia | https://opengameart.org/content/determined-to-fly | CC0 | Nivel 3 (Cielo) |
-| Marionettes | Bobjt | https://opengameart.org/content/marionettes | CC0 (también CC-BY 3.0; se usa la CC0) | Nivel 4 (El Circo), antes de la revelación |
-| ring master black (battle, versión lenta) | Bobjt | https://opengameart.org/content/ring-master | CC0 | Combate contra el boss |
+| Carnival Rides | Écrivain | https://opengameart.org/content/carnival-rides | CC0 | Menus |
+| Children's March Theme | CleytonKauffman | https://opengameart.org/content/childrens-march-theme | CC0 | Level 1 (Forest) |
+| Underwater Theme II | CleytonKauffman | https://opengameart.org/content/underwater-theme-ii | CC0 | Level 2 (Seabed) |
+| Determined to Fly | OwlishMedia | https://opengameart.org/content/determined-to-fly | CC0 | Level 3 (Sky) |
+| Marionettes | Bobjt | https://opengameart.org/content/marionettes | CC0 (also CC-BY 3.0; we use the CC0 one) | Level 4 (The Circus), before the reveal |
+| ring master black (battle, slow version) | Bobjt | https://opengameart.org/content/ring-master | CC0 | Boss fight |
 
-## Efectos del combate contra el boss (propios)
-Sintetizados por código para el juego, sin muestras de terceros: toma de aire del bocinazo, bocinazo, aturdido,
-aviso del esbirro, golpe recibido, tartazo, corazón recuperado, cambio de fase, fanfarria de victoria y trombón
-de derrota (`Assets/Audio/Boss`). El generador está en `AudioSource/Synth/boss_sfx.py` (numpy + scipy).
-Los de la transición entre niveles (telón, golpes tras el telón, cartel y cuenta atrás, `Assets/Audio/Transition`)
-se generan igual con `AudioSource/Synth/transition_sfx.py`.
-Los de la armería (caja registradora, bombilla y paso del ratón, `Assets/Audio/Armory`), con `AudioSource/Synth/armory_sfx.py`.
+## Boss fight effects (our own)
+Synthesized in code for the game, with no third-party samples: horn-blast inhale, horn blast, stun,
+minion warning, hit taken, pie splat, heart recovered, phase change, victory fanfare and defeat trombone
+(`Assets/Audio/Boss`). The generator is `AudioSource/Synth/boss_sfx.py` (numpy + scipy).
+The level transition effects (curtain, knocks behind the curtain, sign and countdown, `Assets/Audio/Transition`)
+are generated the same way with `AudioSource/Synth/transition_sfx.py`.
+The armoury effects (cash register, light bulb and mouse hover, `Assets/Audio/Armory`) use `AudioSource/Synth/armory_sfx.py`.
 
-## Arte propio de la interfaz
-Corazones, viñeta, salpicadura de tarta y relleno de barra (`Assets/UI/Boss`) se generan con
-`ArtSource/UI/hud_sprites.py` (Pillow). Los iconos de la tienda (`Assets/UI/Icons`) se renderizan desde
-`ArtSource/Icons.blend`, y los proyectiles del boss (tarta, bola y maza) están en `ArtSource/Booth.blend`.
+## Our own UI art
+Hearts, vignette, pie splatter and bar fill (`Assets/UI/Boss`) are generated with
+`ArtSource/UI/hud_sprites.py` (Pillow). The shop icons (`Assets/UI/Icons`) are rendered from
+`ArtSource/Icons.blend`, and the boss projectiles (pie, ball and club) are in `ArtSource/Booth.blend`.
