@@ -1,331 +1,344 @@
 # Fairground Shooter
 
-Juego de disparos en primera persona ambientado en una **galería de tiro de feria**: el jugador está delante de la
-caseta y derriba recortes de animales «de chapa» que aparecen tras el decorado. Inspirado en Duck Hunt y en las
-casetas de tiro clásicas.
+First-person shooter set in a **fairground shooting gallery**: the player stands in front of the booth and knocks
+down "tin" animal cut-outs that pop up from behind the scenery. Inspired by Duck Hunt and classic shooting galleries.
 
-Proyecto de la asignatura **Computer Animation and Video Games** (Grado en Ingeniería Informática).
+Project for the **Computer Animation and Video Games** course (BSc in Computer Engineering).
 
-**Unity 6.3 LTS** · URP · C# · Blender · Windows · versión 1.0.0
+**Unity 6.3 LTS** · URP · C# · Blender · Windows · version 1.0.0
 
-![Nivel 1: el bosque nocturno](Docs/img/nivel1-bosque.png)
+> The game's interface is in Spanish. In-game labels are quoted as they appear on screen, with a translation where
+> it helps.
 
----
-
-## Índice
-
-1. [El juego](#el-juego)
-2. [Cómo se juega](#cómo-se-juega)
-3. [Progresión: créditos, tienda y armas](#progresión-créditos-tienda-y-armas)
-4. [Abrir, jugar y compilar el proyecto](#abrir-jugar-y-compilar-el-proyecto)
-5. [Herramientas de desarrollo y pruebas](#herramientas-de-desarrollo-y-pruebas)
-6. [Conceptos de la asignatura en el proyecto](#conceptos-de-la-asignatura-en-el-proyecto)
-7. [Arquitectura](#arquitectura)
-8. [Estructura del repositorio](#estructura-del-repositorio)
-9. [Arte, sonido y recursos de terceros](#arte-sonido-y-recursos-de-terceros)
-10. [Equipo](#equipo)
+![Level 1: the night forest](Docs/img/nivel1-bosque.png)
 
 ---
 
-## El juego
+## Contents
 
-Una partida recorre **tres niveles seguidos de 60 s** con la puntuación acumulada. Cada nivel tiene su decorado,
-sus dianas e iluminación propia; es más difícil que el anterior (más vida, más velocidad, más dianas a la vez) y da
-más puntos por diana. Dentro de cada nivel, el ritmo de aparición también crece. Entre niveles, el telón se cierra,
-las luces bajan, se suma un **bonus de precisión** y un cartel anuncia el siguiente decorado antes de la cuenta atrás
-**3-2-1-¡FUEGO!**
+1. [The game](#the-game)
+2. [How to play](#how-to-play)
+3. [Progression: credits, shops and weapons](#progression-credits-shops-and-weapons)
+4. [Opening, playing and building the project](#opening-playing-and-building-the-project)
+5. [Development and testing tools](#development-and-testing-tools)
+6. [Course concepts in the project](#course-concepts-in-the-project)
+7. [Architecture](#architecture)
+8. [Repository structure](#repository-structure)
+9. [Art, sound and third-party assets](#art-sound-and-third-party-assets)
+10. [Team](#team)
+11. [License](#license)
 
-| Nivel | Decorado | Dianas | Mecánica propia |
+---
+
+## The game
+
+A run goes through **three back-to-back 60-second levels** with a cumulative score. Each level has its own scenery,
+targets and lighting; each one is harder than the last (more health, more speed, more targets at once) and gives
+more points per target. Within each level the spawn rate also increases. Between levels the curtain closes, the
+lights dim, an **accuracy bonus** is added and a sign announces the next scene before the **3-2-1-¡FUEGO!** (fire!)
+countdown.
+
+| Level | Scenery | Targets | Unique mechanic |
 |---|---|---|---|
-| 1 · Bosque | Bosque nocturno con luna y luciérnagas | Zorro, conejo, búho que se asoma, pájaro, zorro lejano · **mofeta (prohibida)** | **Animales asustadizos:** si tienes al búho o al conejo en la mira, les sale un «!» que late y enrojece; a los 0,45 s se asustan y se esconden (el búho tras su arbusto, el conejo en su madriguera). Premia disparar rápido |
-| 2 · Fondo marino | Arrecife con algas, burbujas y niebla azul | Pez payaso, medusa a impulsos, tortuga resistente · **neumático (prohibido)** | **Almeja con perla:** cada pocos segundos la almeja tiembla, se abre y deja ver una perla diminuta y brillante de muchos puntos durante un segundo; después se entierra y sale en otro punto de la arena. Premia apuntar con la mira |
-| 3 · Cielo | Atardecer con nubes en cuatro profundidades y globos | Águila en picado, bandadas, globos que suben, dianas lejanas · **avioneta con cartel (prohibida)** | **Ráfagas de viento:** unas rachas blancas empiezan a cruzar la caseta en el sentido en que va a soplar; después la ráfaga, de fuerza y duración variables y con rachas, empuja todas las dianas y hace ondear los banderines. Obliga a corregir la puntería |
+| 1 · Forest | Night forest with moon and fireflies | Fox, rabbit, peeking owl, bird, distant fox · **skunk (forbidden)** | **Skittish animals:** when the owl or the rabbit is under your crosshair, a "!" appears above it, pulsing and turning red; after 0.45 s it gets scared and hides (the owl behind its bush, the rabbit in its burrow). Rewards quick shooting |
+| 2 · Seabed | Reef with seaweed, bubbles and blue fog | Clownfish, pulsing jellyfish, tough turtle · **tyre (forbidden)** | **Clam with a pearl:** every few seconds the clam shakes, opens and reveals a tiny, shiny, high-value pearl for one second; then it buries itself and resurfaces elsewhere in the sand. Rewards aiming down sights |
+| 3 · Sky | Sunset with clouds at four depths and balloons | Diving eagle, flocks, rising balloons, distant targets · **banner plane (forbidden)** | **Wind gusts:** white streaks start crossing the booth in the direction the wind is about to blow; then the gust, of varying strength and duration, pushes every target and makes the bunting flutter. Forces you to correct your aim |
 
 <p>
-  <img src="Docs/img/nivel2-mar.png" width="49%" alt="Nivel 2: fondo marino">
-  <img src="Docs/img/nivel3-cielo.png" width="49%" alt="Nivel 3: cielo al atardecer">
+  <img src="Docs/img/nivel2-mar.png" width="49%" alt="Level 2: the seabed">
+  <img src="Docs/img/nivel3-cielo.png" width="49%" alt="Level 3: the sky at sunset">
 </p>
 
-Al acabar, la puntuación se convierte en **créditos** para la tienda, y la siguiente partida se juega con mejor
-equipo (ver [Progresión](#progresión-créditos-tienda-y-armas)).
+At the end, the score turns into **credits** for the shops, and the next run is played with better gear (see
+[Progression](#progression-credits-shops-and-weapons)).
 
-### Nivel 4: El Circo (secreto)
+### Level 4: The Circus (secret)
 
-En la botica se puede comprar un cuarto nivel, **«Nivel 4: El Circo»**. Se vende y empieza como uno más: telón,
-dianas del circo (foca, elefante, muñeco de resorte) y cuenta atrás.
+A fourth level, **"Nivel 4: El Circo"** (Level 4: The Circus), can be bought in the apothecary. It is sold and
+starts like any other level: curtain, circus targets (seal, elephant, jack-in-the-box) and countdown.
 
-![Nivel 4: el circo, antes de la sorpresa](Docs/img/nivel4-circo.png)
+![Level 4: the circus, before the surprise](Docs/img/nivel4-circo.png)
 
 <details>
-<summary><b>Qué pasa después (spoiler)</b></summary>
+<summary><b>What happens next (spoiler)</b></summary>
 
 <br>
 
-A los 12 s las luces se apagan, algo golpea la pared del fondo hasta reventarla junto con el techo y el decorado, y
-aparece **«El Gran Feriante»**, un payaso animatrónico gigante. A partir de ahí no hay cuenta atrás: el jugador
-tiene **3 corazones** y la partida termina al vencer al boss o al quedarse sin ellos.
+After 12 s the lights go out, something pounds on the back wall until it bursts through along with the roof and the
+scenery, and **"El Gran Feriante"** (The Great Showman), a giant animatronic clown, appears. From then on there is no
+countdown: the player has **3 hearts**, and the run ends when the boss is defeated or the hearts run out.
 
-- **Tres fases.** En cada una se abren unos puntos débiles distintos (ojos, palmas y mandíbula, núcleo del pecho),
-  que brillan en cian. El resto del cuerpo para las balas.
-- **Ataques que siempre avisan.** Se contrarrestan disparando la lluvia de tartas, bolas y mazas en parábola, los
-  esbirros que saltan hacia el jugador y el **bocinazo**. El **chorro de agua** de la flor del ojal, que barre la
-  caseta a la altura de la cabeza, es el único que no se puede parar: se esquiva agachándose tras el mostrador
-  (C o Ctrl). Si te da, te quita un corazón y te deja la pantalla mojada; una tarta te mancha media pantalla.
-- **El bocinazo** se lee sin explicación: el boss coge aire (se ve cómo le entra en la boca), abre la boca con
-  anillos rojos que laten cada vez más deprisa y, alrededor, un aro cian que se llena con cada impacto en la
-  mandíbula. Si se completa, el bocinazo se corta y el boss queda aturdido; si no, salen tres ondas de sonido hacia
-  la caseta y, al llegar, quitan 2 corazones.
-- Los esbirros con contorno **rosa** devuelven un corazón.
-- La vida del boss **se escala con el equipo del jugador**, para que siga siendo un reto con todas las mejoras.
+- **Three phases.** Each phase exposes different weak points (eyes, palms and jaw, chest core), which glow cyan. The
+  rest of the body stops bullets.
+- **Attacks are always telegraphed.** The shower of pies, balls and clubs thrown in an arc, the minions that leap
+  at the player and the **horn blast** are countered by shooting them. The **water jet** from the flower in the
+  boss's buttonhole, which sweeps the booth at head height, is the only attack that can't be stopped: you dodge it
+  by ducking behind the counter (C or Ctrl). If it hits you, you lose a heart and your screen gets wet; a pie
+  splatters half the screen.
+- **The horn blast** reads without explanation: the boss breathes in (you can see the air rushing into its mouth),
+  opens its mouth with red rings pulsing faster and faster, and around it a cyan ring fills with every hit on the
+  jaw. If the ring fills up, the blast is cut short and the boss is stunned; if not, three sound waves travel
+  towards the booth and take 2 hearts when they arrive.
+- Minions with a **pink** outline give back a heart.
+- The boss's health **scales with the player's gear**, so it stays a challenge with every upgrade.
 
 <p>
-  <img src="Docs/img/boss-combate.png" width="49%" alt="Combate contra El Gran Feriante">
-  <img src="Docs/img/boss-golpe.png" width="49%" alt="Viñeta roja al recibir un golpe">
+  <img src="Docs/img/boss-combate.png" width="49%" alt="Fighting El Gran Feriante">
+  <img src="Docs/img/boss-golpe.png" width="49%" alt="Red vignette when taking a hit">
 </p>
 
 </details>
 
 ---
 
-## Cómo se juega
+## How to play
 
-| Control | Acción |
+| Control | Action |
 |---|---|
-| Ratón | Apuntar (±65° en horizontal, +35° / −20° en vertical). Sensibilidad e invertir el eje Y en **OPCIONES** |
-| Clic izquierdo | Disparar (mantener con las armas automáticas) |
-| Clic derecho | Mirar por la mira del arma (cada arma tiene la suya). Desde la cadera el disparo se desvía dentro de la cruceta, que se abre con cada disparo; apuntando va exacto al centro |
-| R | Recargar (también se recarga sola al vaciar el cargador) |
-| C o Ctrl | Agacharse tras el mostrador (mantener): la única forma de esquivar el chorro de agua del boss (las tartas y los esbirros te alcanzan igual) |
-| Q o rueda | Solo con la Barrett: cambiar a la pistola de apoyo (Five-seven) y volver. Cada arma conserva su cargador y el cambio tarda unos 0,35 s, sin poder disparar |
-| Esc | Pausa (continuar, opciones, terminar la partida o salir del juego). En la armería y la botica, volver al menú |
+| Mouse | Aim (±65° horizontally, +35° / −20° vertically). Sensitivity and Y-axis inversion in **OPCIONES** (options) |
+| Left click | Shoot (hold with automatic weapons) |
+| Right click | Aim down the weapon's sights (each weapon has its own). Hip-fire shots land somewhere inside the crosshair, which widens with each shot; aiming down sights hits the exact centre |
+| R | Reload (also reloads automatically when the magazine is empty) |
+| C or Ctrl | Duck behind the counter (hold): the only way to dodge the boss's water jet (pies and minions still hit you) |
+| Q or mouse wheel | Barrett only: switch to the sidearm (Five-seven) and back. Each weapon keeps its own magazine, and the switch takes about 0.35 s, during which you can't shoot |
+| Esc | Pause (resume, options, end the run or quit the game). In the armoury and the apothecary, back to the menu |
 
-- **Racha:** cada 5 aciertos seguidos el multiplicador sube 0,5, hasta ×3. Fallar (también dar al decorado) o dar a
-  una diana prohibida la devuelve a ×1.
-- **Dianas prohibidas** (señal roja): restan puntos y rompen la racha.
-- **Dianas especiales**, con contorno y halo de color: **dorado** = +3 s de tiempo; **rojo** = cargador lleno;
-  **rosa** (solo contra el boss) = +1 corazón.
-- **Bonus de precisión** al terminar cada nivel, según el porcentaje de aciertos.
-- **Objetivo de puntos:** cada nivel pide unos puntos ganados en ese nivel (650 en el bosque, 1200 en el fondo
-  marino y 1350 en el cielo), sin contar el bonus de precisión. Se anuncian al empezar y en el cartel entre niveles,
-  y un contador bajo la racha se pone verde al superarlos. Si no se llega, termina la partida (se cobran los créditos
-  igual). El cielo solo lo exige si después viene el circo (si no, sale como RETO); el nivel del boss no tiene
-  objetivo. Con la **Barrett** el objetivo es el 35 % (228 / 420 / 473): hace unos 30 disparos por minuto y, medido
-  con el bot, saca la cuarta parte de puntos que con la Five-seven (`WeaponData.objectiveScale`).
+- **Streak:** every 5 hits in a row the multiplier goes up by 0.5, up to ×3. Missing (hitting the scenery counts as
+  a miss) or hitting a forbidden target resets it to ×1.
+- **Forbidden targets** (red sign): subtract points and break the streak.
+- **Special targets**, with a coloured outline and glow: **gold** = +3 s of time; **red** = full magazine;
+  **pink** (boss fight only) = +1 heart.
+- **Accuracy bonus** at the end of each level, based on the hit percentage.
+- **Point target:** each level asks for a number of points scored in that level (650 in the forest, 1200 on the
+  seabed and 1350 in the sky), not counting the accuracy bonus. It is announced at the start and on the sign
+  between levels, and a counter under the streak turns green once you pass it. If you fall short, the run ends
+  (credits are still paid out). The sky only requires it if the circus comes next (otherwise it is shown as a
+  RETO, a challenge); the boss level has no target. With the **Barrett** the target is 35% (228 / 420 / 473): it
+  fires about 30 shots per minute and, measured with the bot, scores a quarter of the points of the Five-seven
+  (`WeaponData.objectiveScale`).
 
-La pantalla **CÓMO JUGAR** del menú resume todo esto, y se muestra sola la primera vez que juega cada perfil (y otra
-vez cuando cambian las reglas).
+The **CÓMO JUGAR** (how to play) screen in the menu sums all this up, and it appears automatically the first time
+each profile plays (and again when the rules change).
 
-**Pausa y opciones.** Esc detiene la partida. Desde la pausa se puede seguir, abrir **OPCIONES** (volumen General,
-Música, Efectos y Ambiente, sensibilidad del ratón e invertir el eje Y, y pantalla completa o ventana y resolución;
-todo se guarda entre sesiones), **terminar la partida**, que cobra los créditos de lo conseguido hasta ese momento, o
-**salir del juego**, que los cobra igual y cierra el juego. El menú de inicio también tiene **SALIR**. En la build,
-cambiar a otra ventana (Alt+Tab) también pausa.
+**Pause and options.** Esc stops the run. From the pause menu you can resume, open **OPCIONES** (Master, Music,
+Effects and Ambience volume, mouse sensitivity and Y-axis inversion, and fullscreen or windowed mode and resolution;
+everything is saved between sessions), **end the run**, which pays out the credits earned so far, or **quit the
+game**, which also pays them out and closes the game. The start menu also has **SALIR** (quit). In the build,
+switching to another window (Alt+Tab) also pauses.
 
 ---
 
-## Progresión: créditos, tienda y armas
+## Progression: credits, shops and weapons
 
-Cada jugador tiene un **perfil** con sus créditos, mejoras, armas y récords (se crean y se borran, con confirmación,
-desde la pantalla de perfiles). Al acabar la partida gana
-`créditos = puntuación / 10`. Se gastan en dos carpas de la feria, a las que se llega desde el menú de inicio o
-desde el resumen de la partida: la cámara sale de la caseta, recorre el paseo de la feria y entra en la tienda. Todas
-las mejoras se combinan entre sí.
+Each player has a **profile** with their credits, upgrades, weapons and high scores (profiles are created and
+deleted, with confirmation, from the profiles screen). At the end of a run the player earns
+`credits = score / 10`. Credits are spent in two fairground tents, reached from the start menu or from the
+end-of-run summary: the camera leaves the booth, travels along the fairground promenade and enters the shop. All
+upgrades stack with each other.
 
-- **La botica** (HABILIDADES, carpa azul a la derecha): cada mejora es un frasco de «tónico milagroso» que se llena
-  por tercios con cada nivel comprado; las tres mejoras caras son matraces en la balda de arriba y el nivel 4 es un
-  billete dorado en una vitrina.
-- **La armería** (ARMERÍA, carpa a rayas a la izquierda): las cinco armas cuelgan de la pared con una bombilla encima,
-  apagada si no es tuya, encendida si ya la tienes y dorada si es la equipada. Al pasar el ratón el arma se levanta y
-  enseña su precio; al hacer clic sale su ficha para comprarla o equiparla.
+- **The apothecary** ("La botica", HABILIDADES / skills, the blue tent on the right): each upgrade is a jar of
+  "miracle tonic" that fills by a third with each level bought; the three expensive upgrades are flasks on the top
+  shelf, and level 4 is a golden ticket in a display case.
+- **The armoury** (ARMERÍA, the striped tent on the left): the five weapons hang on the wall with a light bulb
+  above each one, off if you don't own it, on if you do and gold if it's the one equipped. Hovering over a weapon
+  lifts it and shows its price; clicking it opens its card to buy or equip it.
 
 <p>
-  <img src="Docs/img/botica.png" width="49%" alt="La botica: un tónico por mejora">
-  <img src="Docs/img/armeria.png" width="49%" alt="La armería: las cinco armas en la pared">
+  <img src="Docs/img/botica.png" width="49%" alt="The apothecary: one tonic per upgrade">
+  <img src="Docs/img/armeria.png" width="49%" alt="The armoury: the five weapons on the wall">
 </p>
 
-| Mejora | Niveles | Efecto | Precio (créditos) |
+| Upgrade | Levels | Effect | Price (credits) |
 |---|---|---|---|
-| Munición | 3 | +25 % de balas por cargador por nivel | 80 / 210 / 360 |
-| Cadencia | 3 | −10 % de espera entre disparos por nivel | 130 / 260 / 450 |
-| Multiplicador de puntos | 3 | +0,1 por nivel | 160 / 310 / 520 |
-| Daño | 3 | +25 % por nivel | 200 / 390 / 650 |
-| Penetración | 1 | La bala atraviesa hasta 2 dianas (el decorado la para) | 1550 |
-| Disparo doble | 1 | Un segundo rayo a un lado, alternando | 1950 |
-| Bala explosiva | 1 | Onda expansiva en cada impacto | 2350 |
-| Nivel 4: El Circo | 1 | Añade el nivel secreto al final de la partida | 1200 |
+| Ammo | 3 | +25% rounds per magazine per level | 80 / 210 / 360 |
+| Fire rate | 3 | −10% time between shots per level | 130 / 260 / 450 |
+| Score multiplier | 3 | +0.1 per level | 160 / 310 / 520 |
+| Damage | 3 | +25% per level | 200 / 390 / 650 |
+| Penetration | 1 | The bullet goes through up to 2 targets (scenery stops it) | 1550 |
+| Double shot | 1 | A second ray to one side, alternating | 1950 |
+| Explosive rounds | 1 | Shockwave on every hit | 2350 |
+| Level 4: The Circus | 1 | Adds the secret level at the end of the run | 1200 |
 
-| Arma | Daño | Cargador | Disparos/s | Recarga | Modo | Precio |
+| Weapon | Damage | Magazine | Shots/s | Reload | Mode | Price |
 |---|---|---|---|---|---|---|
-| FN Five-seven | 1 | 12 | 5 | 1,5 s | Semiautomática | Inicial |
-| HK MP5 | 1 | 30 | 13 | 2 s | Automática | 400 |
-| M16A1 | 1,25 | 20 | 8 | 2,2 s | Semiautomática | 600 |
-| AK-47 | 1,5 | 30 | 10 | 2,5 s | Automática | 800 |
-| Barrett M82A1 | 3 | 5 | 0,8 | 3,5 s | Semiautomática | 1200 |
+| FN Five-seven | 1 | 12 | 5 | 1.5 s | Semi-automatic | Starting |
+| HK MP5 | 1 | 30 | 13 | 2 s | Automatic | 400 |
+| M16A1 | 1.25 | 20 | 8 | 2.2 s | Semi-automatic | 600 |
+| AK-47 | 1.5 | 30 | 10 | 2.5 s | Automatic | 800 |
+| Barrett M82A1 | 3 | 5 | 0.8 | 3.5 s | Semi-automatic | 1200 |
 
-El arma se compra y se equipa en la armería. Al darle a jugar (o a OTRA RONDA) sale un selector con las armas propias
-y la última usada ya marcada; con una sola arma no se pregunta. La elegida se guarda en el perfil. Los precios
-salen de una sesión de balance con un jugador simulado (unos 490 créditos por partida al empezar).
+Weapons are bought and equipped in the armoury. When you press play (or OTRA RONDA, another round), a picker shows
+the weapons you own with the last one used already selected; with only one weapon it isn't shown. The choice is
+saved to the profile. Prices come from a balancing session with a simulated player (about 490 credits per run at
+the start).
 
 ---
 
-## Abrir, jugar y compilar el proyecto
+## Opening, playing and building the project
 
-### Requisitos
+### Requirements
 
-- **Unity 6000.3.25f1** (Unity 6.3 LTS) con el módulo de Windows.
-- **Git LFS**: los modelos, texturas, audio y archivos `.blend` están en LFS. Sin él, el proyecto se abre con
-  los recursos rotos.
+- **Unity 6000.3.25f1** (Unity 6.3 LTS) with the Windows module.
+- **Git LFS**: models, textures, audio and `.blend` files are stored in LFS. Without it, the project opens with
+  broken assets.
 
-### Clonar y abrir
+### Clone and open
 
 ```bash
 git lfs install
 git clone https://github.com/ivanpnto/FairgroundShooter.git
 ```
 
-1. Abrir la carpeta con Unity Hub (la primera importación tarda unos minutos).
-2. Abrir la escena **`Assets/Scenes/Main.unity`** y pulsar Play.
-3. Crear un perfil, pulsar **EMPEZAR** y jugar.
+1. Open the folder with Unity Hub (the first import takes a few minutes).
+2. Open the **`Assets/Scenes/Main.unity`** scene and press Play.
+3. Create a profile, press **EMPEZAR** (start) and play.
 
-### Compilar
+### Build
 
-*File → Build Profiles → Windows → Build*. La única escena de la build es `Main.unity` y la salida va a `Build/`,
-que Git ignora. El juego arranca a pantalla completa.
+*File → Build Profiles → Windows → Build*. The only scene in the build is `Main.unity`, and the output goes to
+`Build/`, which Git ignores. The game starts in fullscreen.
 
-### Dónde se guardan los perfiles
+### Where profiles are saved
 
-En `profiles.json`, dentro de la carpeta de datos del juego:
-`%USERPROFILE%\AppData\LocalLow\Iván y Jaime\Fairground Shooter\`. Se guarda de forma atómica (archivo temporal
-y copia `.bak`), así que un cierre a mitad de escritura no lo corrompe. Para empezar de cero basta con borrarlo.
+In `profiles.json`, inside the game's data folder:
+`%USERPROFILE%\AppData\LocalLow\Iván y Jaime\Fairground Shooter\`. It is saved atomically (temporary file plus a
+`.bak` copy), so closing the game mid-write doesn't corrupt it. To start from scratch, just delete it.
 
 ---
 
-## Herramientas de desarrollo y pruebas
+## Development and testing tools
 
-Todo lo de esta sección existe **solo en el editor y en las development builds**: en una build normal no se
-compila, así que no sirve para hacer trampas.
+Everything in this section exists **only in the editor and in development builds**: it isn't compiled into a
+normal build, so it can't be used to cheat.
 
-| Herramienta | Para qué |
+| Tool | Purpose |
 |---|---|
-| **F1** · menú de depuración | Dar 500 créditos, reiniciar el perfil, desbloquearlo todo. **Modo prueba rápida**: niveles de 10 s, 10 corazones contra el boss y revelación a los 2 s (sin contar para récords), munición infinita, saltar a cualquier nivel, acabar el nivel y dejar la fase del boss con 0,1 de vida |
-| `BossDebugHUD` | Estado del boss en pantalla (fase, vida, ataque, corazones) |
-| `BalanceBot` y `BossTestBot` | Jugadores simulados que disparan por la misma tubería que el jugador y escriben resultados en la consola. Se usaron para fijar precios y dificultad |
-| *Tools → Fairground* | Herramientas que montan niveles, iluminación, colliders, tiendas e interfaz en la escena (*Setup Sky Level*, *Setup Boss Level*, *Setup Scenery Colliders*, *Build Armory*, *Build Botica*, *Build Promenade*, *Build Level Transition*, *Build Pause And Options*, *Build Sea Clam*, *Build Weapon Picker*, *Build Objective HUD*, *Build Polish 25-11*…) |
+| **F1** · debug menu | Grant 500 credits, reset the profile, unlock everything. **Quick-test mode**: 10-second levels, 10 hearts against the boss and the reveal after 2 s (not counted for high scores), infinite ammo, jump to any level, finish the level and leave the boss phase at 0.1 health |
+| `BossDebugHUD` | On-screen boss state (phase, health, attack, hearts) |
+| `BalanceBot` and `BossTestBot` | Simulated players that shoot through the same pipeline as the player and log results to the console. Used to set prices and difficulty |
+| *Tools → Fairground* | Tools that assemble levels, lighting, colliders, shops and UI in the scene (*Setup Sky Level*, *Setup Boss Level*, *Setup Scenery Colliders*, *Build Armory*, *Build Botica*, *Build Promenade*, *Build Level Transition*, *Build Pause And Options*, *Build Sea Clam*, *Build Weapon Picker*, *Build Objective HUD*, *Build Polish 25-11*…) |
 
-> **Cuidado:** *Setup Forest Level*, *Setup Sea Level* y *Setup Exterior* reconstruyen sus prefabs desde cero y
-> borran lo que se haya añadido después. Las demás se pueden repetir.
+> **Warning:** *Setup Forest Level*, *Setup Sea Level* and *Setup Exterior* rebuild their prefabs from scratch and
+> delete anything added afterwards. The others can be run again safely.
 
 ### Tests
 
-80 tests de modo Edit (NUnit) en `Assets/Tests/EditMode`: el cálculo de estadísticas de arma con las mejoras
-(`WeaponStatsCalculator`), los datos de las mejoras, las fórmulas de balance (daño sostenido de cada arma y escalado
-de la vida del boss), el perfil Demo, el guardado del volumen (`VolumeSettings`), la dispersión desde la cadera
-(`WeaponSpread`), los ajustes del ratón (`ControlSettings`), la regla para esquivar el chorro (`PlayerCrouch`), el
-límite del empujón del viento (`WindGusts.LimitPush`), la etiqueta corta de la botica (`BoticaSlot.PlateName`) y, desde
-el 24/11, el objetivo de puntos (también por arma), el cargador propio de cada arma y el cambio a la pistola de
-apoyo (`ObjectiveAndSidearmTests`), y las resoluciones de OPCIONES y la pista del cambio de arma (`PolishTests`). Se
-ejecutan desde *Window → General → Test Runner → EditMode → Run All*.
+80 Edit Mode tests (NUnit) in `Assets/Tests/EditMode`: weapon stat calculation with upgrades
+(`WeaponStatsCalculator`), upgrade data, balancing formulas (sustained damage of each weapon and boss health
+scaling), the Demo profile, volume saving (`VolumeSettings`), hip-fire spread (`WeaponSpread`), mouse settings
+(`ControlSettings`), the rule for dodging the water jet (`PlayerCrouch`), the wind push limit
+(`WindGusts.LimitPush`), the apothecary's short label (`BoticaSlot.PlateName`), the point target (including per
+weapon), each weapon's own magazine and the switch to the sidearm (`ObjectiveAndSidearmTests`), and the OPCIONES
+resolutions and the weapon-switch hint (`PolishTests`). Run them from
+*Window → General → Test Runner → EditMode → Run All*.
 
-El código del juego está en su propio ensamblado (`FairgroundShooter.asmdef`) para que los tests puedan
-referenciarlo, y la lógica que se prueba está escrita como **funciones puras**, sin depender de la escena.
+The game code lives in its own assembly (`FairgroundShooter.asmdef`) so the tests can reference it, and the tested
+logic is written as **pure functions**, independent of the scene.
 
 ---
 
-## Conceptos de la asignatura en el proyecto
+## Course concepts in the project
 
-| Concepto | Dónde se ve |
+| Concept | Where it shows up |
 |---|---|
-| Modelado 3D | Caseta, decorados, dianas, exterior de la feria, boss por piezas y proyectiles modelados en Blender (low-poly, estilo «chapa»). Flujo de exportación FBX documentado |
-| Cámara | Primera persona con límites de apuntado, zoom con la mira de cada arma, retroceso, sacudida de cámara por trauma y viajes de cámara por la feria hasta la armería y la botica, con paralaje según el ratón dentro |
-| Raycasting | Disparo desde el centro de la cámara: impactos ordenados por distancia, penetración, varios rayos y capas que filtran qué para la bala |
-| Colisiones y física | Proyectiles del boss en parábola con `Rigidbody` y gravedad calculada; la pared, el techo y el decorado del circo revientan con física; triggers y matriz de colisiones por capas |
-| Animación por código | Movimientos de las dianas (saltos, seno, picado, impulsos), aparición tras el decorado, caída al derribarlas, mandíbula y compuerta del boss, salto de los esbirros, ondas del bocinazo, almeja que se abre y se entierra |
-| Animator y clips | Telón (Closed / Opening / Open / Closing) y brazos del boss, con un **Animation Event** que lanza el proyectil en el fotograma exacto |
-| Animación en GPU | Shaders de vértice escritos a mano: banderines y algas que se mecen (y se inclinan con las ráfagas de viento, con una variable global del shader), bombillas en cadena y luciérnagas |
-| Iluminación y materiales | Iluminación y post-procesado por nivel (noche, submarina, atardecer), luz del arma y tiendas aisladas de la iluminación de los niveles con Rendering Layers, apagón y luces rojas en la revelación del boss, penumbra en la transición entre niveles |
-| Partículas y efectos | Fogonazo, chispas, polvo, confeti de acierto, explosión con brasas, trazas, viñeta roja, salpicadura de tarta, rachas de viento, aire que entra en la boca del boss, chorro de agua con gotas y salpicaduras, y pantalla mojada |
-| Estados de juego | `GameManager` (Waiting / Playing / LevelTransition / GameOver) y máquina de estados del boss |
-| Interfaz | Menús de perfiles, récords, Cómo jugar, pausa y opciones; tiendas en 3D con selección por raycast desde el ratón; HUD con racha, munición, corazones y barra de vida del boss |
-| Sonido | Música por nivel con fundido cruzado (y en el nivel 4, silencio en la revelación y música propia para el combate), AudioMixer con volumen por grupo, ambiente 3D de la feria y efectos del boss, la transición y las tiendas sintetizados por código |
-| Input | Input System de Unity (ratón y teclado) |
-| Optimización | *Object pooling* de los proyectiles del boss, caché de referencias de escena y registros que desaparecen de la build |
-| Compilación | Build de Windows con PlayerSettings, icono y herramientas de depuración excluidas |
+| 3D modelling | Booth, scenery, targets, fairground exterior, modular boss and projectiles modelled in Blender (low-poly, "tin" style). Documented FBX export workflow |
+| Camera | First person with aiming limits, zoom through each weapon's sights, recoil, trauma-based camera shake, and camera journeys through the fairground to the armoury and the apothecary, with mouse-driven parallax inside |
+| Raycasting | Shots from the camera centre: hits sorted by distance, penetration, multiple rays and layers that filter what stops the bullet |
+| Collisions and physics | Boss projectiles in an arc with `Rigidbody` and computed gravity; the circus wall, roof and scenery burst apart with physics; triggers and a layer-based collision matrix |
+| Procedural animation | Target movement (jumps, sine waves, dives, pulses), popping up from behind the scenery, falling when knocked down, the boss's jaw and hatch, minion leaps, horn-blast waves, the clam opening and burying itself |
+| Animator and clips | Curtain (Closed / Opening / Open / Closing) and the boss's arms, with an **Animation Event** that launches the projectile on the exact frame |
+| GPU animation | Hand-written vertex shaders: swaying bunting and seaweed (which also lean with the wind gusts, through a global shader variable), chasing light bulbs and fireflies |
+| Lighting and materials | Per-level lighting and post-processing (night, underwater, sunset), weapon light and shops isolated from level lighting with Rendering Layers, blackout and red lights at the boss reveal, dimming during level transitions |
+| Particles and effects | Muzzle flash, sparks, dust, hit confetti, explosion with embers, tracers, red vignette, pie splatter, wind streaks, air rushing into the boss's mouth, water jet with droplets and splashes, and a wet screen |
+| Game states | `GameManager` (Waiting / Playing / LevelTransition / GameOver) and the boss's state machine |
+| User interface | Profile, high-score, how-to-play, pause and options menus; 3D shops with mouse raycast selection; HUD with streak, ammo, hearts and boss health bar |
+| Sound | Per-level music with crossfades (and in level 4, silence at the reveal and dedicated fight music), AudioMixer with per-group volume, 3D fairground ambience, and boss, transition and shop effects synthesized in code |
+| Input | Unity Input System (mouse and keyboard) |
+| Optimization | *Object pooling* for the boss's projectiles, cached scene references and logging stripped from the build |
+| Build | Windows build with PlayerSettings, icon and debug tools excluded |
 
 ---
 
-## Arquitectura
+## Architecture
 
 ```
-GameManager ─ estados de la partida y fin (tiempo, derrota, victoria)
- ├─ LevelManager ─ LevelConfig[] (ScriptableObjects) y entornos por nivel
- │   ├─ TargetSpawner ─ carriles → dianas (Target + movimiento + animaciones)
+GameManager ─ run states and ending (time, defeat, victory)
+ ├─ LevelManager ─ LevelConfig[] (ScriptableObjects) and per-level environments
+ │   ├─ TargetSpawner ─ lanes → targets (Target + movement + animations)
  │   └─ GameTimer, WeaponAmmo, MusicManager
- ├─ ScoreManager ─ puntos, racha, precisión
- ├─ ProfileManager ─ perfiles, créditos, mejoras y armas → profiles.json
- ├─ MenuController ─ qué menú se ve · PauseMenuUI + VolumeSettings ─ pausa y volumen
- └─ TentShopController ─ base de ArmoryController (armas) y BoticaController (mejoras)
+ ├─ ScoreManager ─ points, streak, accuracy
+ ├─ ProfileManager ─ profiles, credits, upgrades and weapons → profiles.json
+ ├─ MenuController ─ which menu is shown · PauseMenuUI + VolumeSettings ─ pause and volume
+ └─ TentShopController ─ base of ArmoryController (weapons) and BoticaController (upgrades)
 
-Player ─ PlayerAim, WeaponController (arma + perfil → WeaponStats), PlayerShoot, PlayerHealth
-Boss   ─ BossController (máquina de estados) ← BossConfig · BossWeakPoint · BossProjectile · MinionLunge
+Player ─ PlayerAim, WeaponController (weapon + profile → WeaponStats), PlayerShoot, PlayerHealth
+Boss   ─ BossController (state machine) ← BossConfig · BossWeakPoint · BossProjectile · MinionLunge
 ```
 
-Decisiones que guían el código:
+Principles behind the code:
 
-- **Orientado a eventos.** Los sistemas avisan de lo que pasa (`Target.Killed`, `PlayerShoot.ShotResolved`,
-  `BossController.PhaseStarted`, `PlayerHealth.Damaged`…) y los efectos, sonidos e interfaz se enganchan a esos
-  eventos. Así, la lógica no conoce a quien la dibuja, y dos personas pueden trabajar en paralelo sin pisarse.
-- **Datos en ScriptableObjects.** Niveles, armas, mejoras y boss son assets (`Assets/Data`): ajustar el balance no
-  exige tocar código.
-- **Interfaces para el disparo y el daño.** `IDamageable` (dianas y puntos débiles del boss) e `IPlayerHazard`
-  (proyectiles y esbirros) permitieron añadir el boss sin cambiar la firma de ningún evento existente.
-- **La animación decora, no decide.** La máquina de estados del boss está en C#. El Animator solo pinta lo que ya
-  ha decidido el código; si un Animation Event no llegara, un tope de tiempo mantiene el juego en marcha.
+- **Event-driven.** Systems announce what happens (`Target.Killed`, `PlayerShoot.ShotResolved`,
+  `BossController.PhaseStarted`, `PlayerHealth.Damaged`…), and effects, sounds and UI hook into those events. The
+  logic doesn't know who draws it, so two people can work in parallel without stepping on each other.
+- **Data in ScriptableObjects.** Levels, weapons, upgrades and the boss are assets (`Assets/Data`): tuning the
+  balance doesn't require touching code.
+- **Interfaces for shooting and damage.** `IDamageable` (targets and boss weak points) and `IPlayerHazard`
+  (projectiles and minions) made it possible to add the boss without changing the signature of any existing event.
+- **Animation decorates, it doesn't decide.** The boss's state machine lives in C#. The Animator only shows what
+  the code has already decided; if an Animation Event never arrived, a timeout keeps the game going.
 
 ---
 
-## Estructura del repositorio
+## Repository structure
 
 ```
-ArtSource/        Archivos fuente de Blender (Booth.blend, Icons.blend…) y generadores de sprites
-AudioSource/      Audio original sin procesar y cómo se procesó (ver su README)
+ArtSource/        Blender source files (Booth.blend, Icons.blend…) and sprite generators
+AudioSource/      Raw original audio and how it was processed (see its README)
 Assets/
-├── Art/          Modelos, materiales y animaciones propios
-├── Audio/        Música, ambiente, armas y efectos del boss
-├── Data/         Niveles, armas, mejoras y boss (ScriptableObjects)
-├── Editor/       Herramientas de montaje (menú Tools → Fairground)
-├── PolyOne/      Modelos de armas de terceros (no se modifican)
-├── Prefabs/      Dianas por nivel, decorados, boss, interfaz y efectos
-├── Scenes/       Main.unity (juego) y BossSandbox.unity (pruebas, fuera de la build)
-├── Scripts/      Código del juego (+ Armory/, Botica/, Boss/, Progression/, Shops/, UI/)
-├── Shaders/      Fairground/Sway y Fairground/AnimatedLights
-├── Tests/        Tests de modo Edit
-└── UI/           Sprites e iconos de la interfaz
-Docs/img/         Capturas de este README
-CREDITS.md        Créditos y licencias de los recursos de terceros
+├── Art/          Our own models, materials and animations
+├── Audio/        Music, ambience, weapons and boss effects
+├── Data/         Levels, weapons, upgrades and boss (ScriptableObjects)
+├── Editor/       Assembly tools (Tools → Fairground menu)
+├── PolyOne/      Third-party weapon models (left unmodified)
+├── Prefabs/      Per-level targets, scenery, boss, UI and effects
+├── Scenes/       Main.unity (game) and BossSandbox.unity (testing, not in the build)
+├── Scripts/      Game code (+ Armory/, Botica/, Boss/, Progression/, Shops/, UI/)
+├── Shaders/      Fairground/Sway and Fairground/AnimatedLights
+├── Tests/        Edit Mode tests
+└── UI/           UI sprites and icons
+Docs/img/         Screenshots for this README
+CREDITS.md        Credits and licenses for third-party assets
 ```
 
 ---
 
-## Arte, sonido y recursos de terceros
+## Art, sound and third-party assets
 
-Todo el arte del escenario, las dianas, el boss, la armería, la botica y el paseo de la feria es **propio**,
-modelado en Blender (`ArtSource/Booth.blend`). Los sprites del HUD del boss se generan con un script de Python y los
-efectos de sonido del boss, la transición y las tiendas se sintetizan por código.
+All the art for the booth, the targets, the boss, the armoury, the apothecary and the fairground promenade is
+**our own**, modelled in Blender (`ArtSource/Booth.blend`). The boss HUD sprites are generated with a Python
+script, and the sound effects for the boss, the level transition and the shops are synthesized in code.
 
-De terceros:
+Third-party:
 
-- **Modelos de las armas:** pack «Free Pack – Gun» de PolyOne Studio (`Assets/PolyOne`). Las correcciones se hacen
-  en copias propias.
-- **Tipografía Rye** (Sorkin Type), con licencia SIL Open Font License (`Assets/Fonts/OFL.txt`).
-- **Música, disparos, recargas y ambiente:** Freesound y OpenGameArt, todos CC0.
+- **Weapon models:** "Free Pack – Gun" by PolyOne Studio (`Assets/PolyOne`). Fixes are made in our own copies.
+- **Rye typeface** (Sorkin Type), under the SIL Open Font License (`Assets/Fonts/OFL.txt`).
+- **Music, gunshots, reloads and ambience:** Freesound and OpenGameArt, all CC0.
 
-La lista completa con autores, enlaces y licencias está en [CREDITS.md](CREDITS.md).
+The full list with authors, links and licenses is in [CREDITS.md](CREDITS.md).
 
 ---
 
-## Equipo
+## Team
 
-| | Se encargó de |
+| | Responsible for |
 |---|---|
-| **Iván** | Escenario y arte en Blender, iluminación, niveles, dianas y spawner, disparo y mejoras caras, el nivel 4 con el boss (incluidos su HUD, efectos y sonidos), armería y botica en 3D, transición entre niveles, pausa y opciones, balance, tests y optimización |
-| **Jaime** | Armas (datos, colocación, retroceso, recarga), miras y crosshair, efectos y sonidos del disparo, pantallas de inicio y fin, sistema de progresión (perfiles, créditos, mejoras, tienda y récords), música y ambiente |
+| **Iván** | Booth and art in Blender, lighting, levels, targets and spawner, shooting and the expensive upgrades, level 4 with the boss (including its HUD, effects and sounds), 3D armoury and apothecary, level transitions, pause and options, balancing, tests and optimization |
+| **Jaime** | Weapons (data, placement, recoil, reload), sights and crosshair, shooting effects and sounds, start and end screens, progression system (profiles, credits, upgrades, shop and high scores), music and ambience |
+
+---
+
+## License
+
+The code and our own assets are released under the [MIT License](LICENSE). Third-party assets (the PolyOne weapon
+models, the Rye typeface and the audio from Freesound and OpenGameArt) are not covered by it and remain under their
+authors' terms, listed in [CREDITS.md](CREDITS.md).
